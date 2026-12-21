@@ -1,0 +1,1954 @@
+{
+  "source_provenance": {
+    "dataset_name": "GDACS Global Disaster Alert and Coordination System Multi-Hazard Catalog",
+    "source_organization": "UN OCHA & European Commission (GDACS)",
+    "api_endpoint": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH",
+    "retrieved_at_utc": "2026-12-21T15:53:10.175859+00:00",
+    "raw_file": "D:\\AI-Disaster-Rescue\\backend\\data\\raw\\gdacs_disasters_raw.json",
+    "sha256": "c7c9f362a0597156d379f7f98acbbdca6af5ca75ca720bbf115e7b69914b02c2",
+    "integrity_verified": true,
+    "total_raw_features": 1831
+  },
+  "quality_checks": {
+    "row_count": 1831,
+    "column_count": 32,
+    "dtypes": {
+      "raw_index": "int64",
+      "eventid": "int64",
+      "episodeid": "int64",
+      "eventtype": "str",
+      "eventname": "str",
+      "name": "str",
+      "description": "str",
+      "alertlevel": "str",
+      "alertscore": "int64",
+      "episodealertlevel": "str",
+      "episodealertscore": "float64",
+      "severity_value": "float64",
+      "severity_unit": "str",
+      "severity_text": "str",
+      "country": "str",
+      "iso3": "str",
+      "glide": "str",
+      "fromdate": "str",
+      "todate": "str",
+      "datemodified": "str",
+      "iscurrent": "str",
+      "istemporary": "str",
+      "source": "str",
+      "sourceid": "str",
+      "polygonlabel": "str",
+      "hazard_class": "str",
+      "geometry_type": "str",
+      "longitude": "float64",
+      "latitude": "float64",
+      "affected_countries_count": "int64",
+      "affected_countries_iso3": "str",
+      "report_url": "str"
+    },
+    "date_coverage_utc": {
+      "earliest_fromdate": "2018-10-21T00:00:00+00:00",
+      "latest_todate": "2026-12-21T01:00:00+00:00"
+    },
+    "geospatial_checks": {
+      "invalid_latitude_count": 0,
+      "invalid_longitude_count": 0,
+      "null_island_0_0_count": 0,
+      "geometry_types": {
+        "Point": 1831
+      }
+    },
+    "domain_checks": {
+      "unexpected_event_types": [],
+      "unexpected_alert_levels": [],
+      "negative_alertscore_count": 0,
+      "negative_severity_value_count": 0
+    },
+    "temporal_checks": {
+      "unparseable_dates": {
+        "fromdate": 0,
+        "todate": 0,
+        "datemodified": 78
+      },
+      "todate_before_fromdate_count": 0
+    },
+    "constant_or_empty_columns": [
+      {
+        "column": "istemporary",
+        "issue": "constant single value across non-null records",
+        "unique_value": "false"
+      },
+      {
+        "column": "sourceid",
+        "issue": "100% empty or null"
+      },
+      {
+        "column": "polygonlabel",
+        "issue": "constant single value across non-null records",
+        "unique_value": "Centroid"
+      },
+      {
+        "column": "hazard_class",
+        "issue": "constant single value across non-null records",
+        "unique_value": "Point_Centroid"
+      },
+      {
+        "column": "geometry_type",
+        "issue": "constant single value across non-null records",
+        "unique_value": "Point"
+      }
+    ],
+    "whitespace_padded_counts": {
+      "eventname": 1,
+      "name": 1,
+      "description": 1,
+      "severity_text": 116,
+      "country": 3
+    }
+  },
+  "missing_analysis": {
+    "total_rows": 1831,
+    "total_columns": 32,
+    "overall_missing_cells_pct": 9.57,
+    "columns_with_missing_count": 8,
+    "columns": [
+      {
+        "column": "sourceid",
+        "null_count": 0,
+        "blank_or_sentinel_count": 1831,
+        "total_missing_count": 1831,
+        "missing_pct": 100.0,
+        "non_missing_count": 0,
+        "completeness_tier": "SPARSE (>=80%)"
+      },
+      {
+        "column": "eventname",
+        "null_count": 0,
+        "blank_or_sentinel_count": 1674,
+        "total_missing_count": 1674,
+        "missing_pct": 91.43,
+        "non_missing_count": 157,
+        "completeness_tier": "SPARSE (>=80%)"
+      },
+      {
+        "column": "glide",
+        "null_count": 0,
+        "blank_or_sentinel_count": 1569,
+        "total_missing_count": 1569,
+        "missing_pct": 85.69,
+        "non_missing_count": 262,
+        "completeness_tier": "SPARSE (>=80%)"
+      },
+      {
+        "column": "affected_countries_iso3",
+        "null_count": 205,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 205,
+        "missing_pct": 11.2,
+        "non_missing_count": 1626,
+        "completeness_tier": "MODERATE (5-25%)"
+      },
+      {
+        "column": "iso3",
+        "null_count": 0,
+        "blank_or_sentinel_count": 171,
+        "total_missing_count": 171,
+        "missing_pct": 9.34,
+        "non_missing_count": 1660,
+        "completeness_tier": "MODERATE (5-25%)"
+      },
+      {
+        "column": "severity_unit",
+        "null_count": 0,
+        "blank_or_sentinel_count": 136,
+        "total_missing_count": 136,
+        "missing_pct": 7.43,
+        "non_missing_count": 1695,
+        "completeness_tier": "MODERATE (5-25%)"
+      },
+      {
+        "column": "severity_text",
+        "null_count": 0,
+        "blank_or_sentinel_count": 20,
+        "total_missing_count": 20,
+        "missing_pct": 1.09,
+        "non_missing_count": 1811,
+        "completeness_tier": "LOW (<5%)"
+      },
+      {
+        "column": "country",
+        "null_count": 0,
+        "blank_or_sentinel_count": 3,
+        "total_missing_count": 3,
+        "missing_pct": 0.16,
+        "non_missing_count": 1828,
+        "completeness_tier": "LOW (<5%)"
+      },
+      {
+        "column": "affected_countries_count",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "alertlevel",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "alertscore",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "datemodified",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "description",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "episodealertlevel",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "episodealertscore",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "episodeid",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "eventid",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "eventtype",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "fromdate",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "geometry_type",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "hazard_class",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "iscurrent",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "istemporary",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "latitude",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "longitude",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "name",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "polygonlabel",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "raw_index",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "report_url",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "severity_value",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "source",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      },
+      {
+        "column": "todate",
+        "null_count": 0,
+        "blank_or_sentinel_count": 0,
+        "total_missing_count": 0,
+        "missing_pct": 0.0,
+        "non_missing_count": 1831,
+        "completeness_tier": "COMPLETE"
+      }
+    ],
+    "by_event_type": {
+      "DR": {
+        "record_count": 18,
+        "fields": {
+          "iso3": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "country": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "glide": {
+            "missing_count": 6,
+            "missing_pct": 33.33
+          },
+          "eventname": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "severity_unit": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "affected_countries_iso3": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          }
+        }
+      },
+      "EQ": {
+        "record_count": 631,
+        "fields": {
+          "iso3": {
+            "missing_count": 166,
+            "missing_pct": 26.31
+          },
+          "country": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "glide": {
+            "missing_count": 568,
+            "missing_pct": 90.02
+          },
+          "eventname": {
+            "missing_count": 631,
+            "missing_pct": 100.0
+          },
+          "severity_unit": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "affected_countries_iso3": {
+            "missing_count": 188,
+            "missing_pct": 29.79
+          }
+        }
+      },
+      "FL": {
+        "record_count": 116,
+        "fields": {
+          "iso3": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "country": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "glide": {
+            "missing_count": 63,
+            "missing_pct": 54.31
+          },
+          "eventname": {
+            "missing_count": 110,
+            "missing_pct": 94.83
+          },
+          "severity_unit": {
+            "missing_count": 116,
+            "missing_pct": 100.0
+          },
+          "affected_countries_iso3": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          }
+        }
+      },
+      "TC": {
+        "record_count": 113,
+        "fields": {
+          "iso3": {
+            "missing_count": 5,
+            "missing_pct": 4.42
+          },
+          "country": {
+            "missing_count": 3,
+            "missing_pct": 2.65
+          },
+          "glide": {
+            "missing_count": 39,
+            "missing_pct": 34.51
+          },
+          "eventname": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "severity_unit": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "affected_countries_iso3": {
+            "missing_count": 7,
+            "missing_pct": 6.19
+          }
+        }
+      },
+      "VO": {
+        "record_count": 20,
+        "fields": {
+          "iso3": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "country": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "glide": {
+            "missing_count": 2,
+            "missing_pct": 10.0
+          },
+          "eventname": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "severity_unit": {
+            "missing_count": 20,
+            "missing_pct": 100.0
+          },
+          "affected_countries_iso3": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          }
+        }
+      },
+      "WF": {
+        "record_count": 933,
+        "fields": {
+          "iso3": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "country": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "glide": {
+            "missing_count": 891,
+            "missing_pct": 95.5
+          },
+          "eventname": {
+            "missing_count": 933,
+            "missing_pct": 100.0
+          },
+          "severity_unit": {
+            "missing_count": 0,
+            "missing_pct": 0.0
+          },
+          "affected_countries_iso3": {
+            "missing_count": 10,
+            "missing_pct": 1.07
+          }
+        }
+      }
+    }
+  },
+  "duplicate_analysis": {
+    "total_rows": 1831,
+    "unique_event_keys": 1815,
+    "exact_row_duplicates": 16,
+    "event_key_duplicates": 16,
+    "episode_key_duplicates": 16,
+    "near_geotemporal_duplicates": 1,
+    "duplicate_event_groups": [
+      {
+        "eventtype": "WF",
+        "eventid": "1034441",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "18"
+        ],
+        "name": "Forest fires in South Sudan"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034442",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "17"
+        ],
+        "name": "Forest fires in South Sudan"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034466",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "22"
+        ],
+        "name": "Forest fires in Central African Republic, South Sudan"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034479",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "11"
+        ],
+        "name": "Forest fires in Central African Republic"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034480",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "16"
+        ],
+        "name": "Forest fires in Central African Republic"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034483",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "9"
+        ],
+        "name": "Forest fires in South Sudan"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034489",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "14"
+        ],
+        "name": "Forest fires in South Sudan"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034490",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "15"
+        ],
+        "name": "Forest fires in Central African Republic, South Sudan"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034493",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "10"
+        ],
+        "name": "Forest fires in South Sudan"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034495",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "16"
+        ],
+        "name": "Forest fires in South Sudan, Central African Republic"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034506",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "11"
+        ],
+        "name": "Forest fires in Central African Republic"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034508",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "10"
+        ],
+        "name": "Forest fires in Côte d'Ivoire"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034533",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "13"
+        ],
+        "name": "Forest fires in Central African Republic"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034534",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "13"
+        ],
+        "name": "Forest fires in Central African Republic"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034535",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "11"
+        ],
+        "name": "Forest fires in South Sudan, Sudan"
+      },
+      {
+        "eventtype": "WF",
+        "eventid": "1034537",
+        "occurrences": 2,
+        "alert_levels_observed": [
+          "Green"
+        ],
+        "episode_ids_observed": [
+          "8"
+        ],
+        "name": "Forest fires in Ghana"
+      }
+    ]
+  },
+  "outlier_analysis": {
+    "methodology": "Tukey 1.5*IQR fences plus MAD Modified Z-score (|M| > 3.5); severity_value is stratified strictly by eventtype to avoid mixing incompatible physical units.",
+    "global_metrics": {
+      "alertscore": {
+        "non_null_count": 1831,
+        "min": 1.0,
+        "q1": 1.0,
+        "median": 1.0,
+        "q3": 1.0,
+        "max": 3.0,
+        "iqr": 0.0,
+        "iqr_lower_fence": 1.0,
+        "iqr_upper_fence": 1.0,
+        "iqr_outlier_count": 331,
+        "iqr_outlier_pct": 18.08,
+        "mad_outlier_count": 0,
+        "mad_outlier_pct": 0.0,
+        "sample_high_outliers": [
+          3.0,
+          3.0,
+          3.0,
+          3.0,
+          3.0
+        ]
+      },
+      "episodealertscore": {
+        "non_null_count": 1831,
+        "min": 0.0,
+        "q1": 0.0,
+        "median": 0.5,
+        "q3": 0.5,
+        "max": 5.6639,
+        "iqr": 0.5,
+        "iqr_lower_fence": -0.75,
+        "iqr_upper_fence": 1.25,
+        "iqr_outlier_count": 211,
+        "iqr_outlier_pct": 11.52,
+        "mad_outlier_count": 0,
+        "mad_outlier_pct": 0.0,
+        "sample_high_outliers": [
+          4.3471,
+          4.4226,
+          4.8683,
+          5.445,
+          5.6639
+        ]
+      },
+      "duration_hours": {
+        "non_null_count": 1831,
+        "min": 0.0,
+        "q1": 0.0,
+        "median": 96.0,
+        "q3": 213.0,
+        "max": 37200.0,
+        "iqr": 213.0,
+        "iqr_lower_fence": -319.5,
+        "iqr_upper_fence": 532.5,
+        "iqr_outlier_count": 56,
+        "iqr_outlier_pct": 3.06,
+        "mad_outlier_count": 52,
+        "mad_outlier_pct": 2.84,
+        "sample_high_outliers": [
+          11640.0,
+          12496.6167,
+          12888.0,
+          37200.0,
+          37200.0
+        ]
+      },
+      "affected_countries_count": {
+        "non_null_count": 1831,
+        "min": 0.0,
+        "q1": 1.0,
+        "median": 1.0,
+        "q3": 1.0,
+        "max": 30.0,
+        "iqr": 0.0,
+        "iqr_lower_fence": 1.0,
+        "iqr_upper_fence": 1.0,
+        "iqr_outlier_count": 448,
+        "iqr_outlier_pct": 24.47,
+        "mad_outlier_count": 0,
+        "mad_outlier_pct": 0.0,
+        "sample_high_outliers": [
+          9.0,
+          9.0,
+          10.0,
+          16.0,
+          30.0
+        ]
+      }
+    },
+    "severity_value_by_hazard": {
+      "DR": {
+        "non_null_count": 18,
+        "min": 20967.0,
+        "q1": 106438.5,
+        "median": 161227.5,
+        "q3": 944171.5,
+        "max": 1704569.0,
+        "iqr": 837733.0,
+        "iqr_lower_fence": -1150161.0,
+        "iqr_upper_fence": 2200771.0,
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "mad_outlier_count": 5,
+        "mad_outlier_pct": 27.78,
+        "sample_high_outliers": [],
+        "unit": "km2"
+      },
+      "EQ": {
+        "non_null_count": 631,
+        "min": 4.5,
+        "q1": 4.6,
+        "median": 4.9,
+        "q3": 5.3,
+        "max": 8.8,
+        "iqr": 0.7,
+        "iqr_lower_fence": 3.55,
+        "iqr_upper_fence": 6.35,
+        "iqr_outlier_count": 46,
+        "iqr_outlier_pct": 7.29,
+        "mad_outlier_count": 43,
+        "mad_outlier_pct": 6.81,
+        "sample_high_outliers": [
+          7.7,
+          7.8,
+          7.8,
+          7.8,
+          8.8
+        ],
+        "unit": "M"
+      },
+      "FL": {
+        "non_null_count": 116,
+        "min": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 0.0,
+        "max": 0.0,
+        "iqr": 0.0,
+        "iqr_lower_fence": 0.0,
+        "iqr_upper_fence": 0.0,
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "mad_outlier_count": 0,
+        "mad_outlier_pct": 0.0,
+        "sample_high_outliers": [],
+        "unit": "unlabeled"
+      },
+      "TC": {
+        "non_null_count": 113,
+        "min": 63.3329,
+        "q1": 147.7768,
+        "median": 212.9616,
+        "q3": 242.7762,
+        "max": 314.8128,
+        "iqr": 94.9994,
+        "iqr_lower_fence": 5.2777,
+        "iqr_upper_fence": 385.2753,
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "mad_outlier_count": 0,
+        "mad_outlier_pct": 0.0,
+        "sample_high_outliers": [],
+        "unit": "km/h"
+      },
+      "VO": {
+        "non_null_count": 20,
+        "min": 0.0,
+        "q1": 0.0,
+        "median": 0.0,
+        "q3": 0.0,
+        "max": 0.0,
+        "iqr": 0.0,
+        "iqr_lower_fence": 0.0,
+        "iqr_upper_fence": 0.0,
+        "iqr_outlier_count": 0,
+        "iqr_outlier_pct": 0.0,
+        "mad_outlier_count": 0,
+        "mad_outlier_pct": 0.0,
+        "sample_high_outliers": [],
+        "unit": "unlabeled"
+      },
+      "WF": {
+        "non_null_count": 933,
+        "min": 403.0,
+        "q1": 5900.0,
+        "median": 7573.0,
+        "q3": 11619.0,
+        "max": 950351.0,
+        "iqr": 5719.0,
+        "iqr_lower_fence": -2678.5,
+        "iqr_upper_fence": 20197.5,
+        "iqr_outlier_count": 86,
+        "iqr_outlier_pct": 9.22,
+        "mad_outlier_count": 104,
+        "mad_outlier_pct": 11.15,
+        "sample_high_outliers": [
+          58142.0,
+          66098.0,
+          84129.0,
+          119738.0,
+          950351.0
+        ],
+        "unit": "ha"
+      }
+    }
+  },
+  "preprocessing_decisions": [
+    {
+      "decision_id": "DEC-01",
+      "rule_name": "Remove zero-information and internal parser columns",
+      "columns_affected": [
+        "raw_index",
+        "sourceid",
+        "hazard_class"
+      ],
+      "action": "Dropped columns: raw_index, sourceid, hazard_class",
+      "rationale": "'sourceid' is 100% empty across the upstream API feed, 'hazard_class' holds a single constant GeoJSON wrapper class, and 'raw_index' is only a pre-clean row cursor.",
+      "before_metric": "32 columns",
+      "after_metric": "29 columns"
+    },
+    {
+      "decision_id": "DEC-02",
+      "rule_name": "Standardize string whitespace, sentinel nulls, and canonical casing",
+      "columns_affected": [
+        "eventtype",
+        "alertlevel",
+        "episodealertlevel",
+        "iso3",
+        "country"
+      ],
+      "action": "Trimmed padding, normalized blank/sentinel strings to NaN, uppercased codes/labels, mapped hazard_label.",
+      "rationale": "Ensures uniform grouping across API slices without losing missing-value provenance.",
+      "before_metric": "122 whitespace-padded cells",
+      "after_metric": "0 whitespace-padded cells; standardized categorical labels"
+    },
+    {
+      "decision_id": "DEC-03",
+      "rule_name": "Parse UTC ISO-8601 timestamps and compute non-negative duration_hours",
+      "columns_affected": [
+        "fromdate",
+        "todate",
+        "datemodified",
+        "duration_hours"
+      ],
+      "action": "Converted timestamps to UTC, clamped negative duration anomalies to 0, extracted event_year/event_month.",
+      "rationale": "Enables reproducible time-series EDA without synthetic date imputation.",
+      "before_metric": "Raw string timestamps (0 inverted durations)",
+      "after_metric": "Timezone-aware UTC timestamps + derived duration_hours"
+    },
+    {
+      "decision_id": "DEC-04",
+      "rule_name": "Validate WGS84 coordinates and numeric types",
+      "columns_affected": [
+        "latitude",
+        "longitude",
+        "alertscore",
+        "episodealertscore",
+        "severity_value"
+      ],
+      "action": "Coerced numeric metrics cleanly; dropped 0 records outside WGS84 bounds.",
+      "rationale": "Coordinates cannot be safely guessed; invalid points must never appear on emergency maps.",
+      "before_metric": "1831 rows before coordinate validation",
+      "after_metric": "1831 coordinate-valid rows"
+    },
+    {
+      "decision_id": "DEC-05",
+      "rule_name": "Deduplicate multi-page/escalated (eventtype, eventid) duplicates",
+      "columns_affected": [
+        "eventtype",
+        "eventid",
+        "episodeid",
+        "alertlevel",
+        "datemodified"
+      ],
+      "action": "Retained the latest highest-severity observation per (eventtype, eventid) sorted by datemodified desc, alert_rank desc, episodeid desc.",
+      "rationale": "Avoids counting escalated/repeated upstream event alerts twice in label distributions and downstream ML evaluation splits.",
+      "before_metric": "1831 rows",
+      "after_metric": "1815 unique disasters (16 duplicates removed)"
+    },
+    {
+      "decision_id": "DEC-06",
+      "rule_name": "Retain extreme hazard outliers with diagnostic flags; tag missing geography without fabrication",
+      "columns_affected": [
+        "country_clean",
+        "iso3_clean",
+        "has_glide_code",
+        "has_named_event",
+        "is_severity_outlier_iqr",
+        "is_severity_outlier_mad"
+      ],
+      "action": "Added UNK/UNSPECIFIED labels for offshore/unmapped ISO3 rows, boolean completeness flags for sparse columns (glide/eventname), and non-destructive IQR/MAD outlier indicator flags.",
+      "rationale": "Catastrophic Red events (major quakes, Category 5 cyclones, mega-fires) appear as statistical extremes; preserving them is essential for accurate rescue intelligence rather than winsorizing reality.",
+      "before_metric": "171 unmapped ISO3 rows; extreme severity values unflagged",
+      "after_metric": "Flagged 131 IQR / 153 MAD hazard outliers; 0 real events dropped"
+    }
+  ],
+  "eda": {
+    "total_cleaned_rows": 1815,
+    "alert_level_distribution": [
+      {
+        "alert_level": "GREEN",
+        "count": 1484,
+        "percentage": 81.76
+      },
+      {
+        "alert_level": "ORANGE",
+        "count": 204,
+        "percentage": 11.24
+      },
+      {
+        "alert_level": "RED",
+        "count": 127,
+        "percentage": 7.0
+      }
+    ],
+    "alert_class_imbalance_ratio": 11.69,
+    "event_type_distribution": [
+      {
+        "event_type": "WF",
+        "hazard_label": "Wildfire",
+        "count": 917,
+        "percentage": 50.52
+      },
+      {
+        "event_type": "EQ",
+        "hazard_label": "Earthquake",
+        "count": 631,
+        "percentage": 34.77
+      },
+      {
+        "event_type": "FL",
+        "hazard_label": "Flood",
+        "count": 116,
+        "percentage": 6.39
+      },
+      {
+        "event_type": "TC",
+        "hazard_label": "Tropical Cyclone",
+        "count": 113,
+        "percentage": 6.23
+      },
+      {
+        "event_type": "VO",
+        "hazard_label": "Volcano",
+        "count": 20,
+        "percentage": 1.1
+      },
+      {
+        "event_type": "DR",
+        "hazard_label": "Drought",
+        "count": 18,
+        "percentage": 0.99
+      }
+    ],
+    "hazard_by_alert_matrix": {
+      "DR": {
+        "GREEN": 8,
+        "ORANGE": 9,
+        "RED": 1
+      },
+      "EQ": {
+        "GREEN": 544,
+        "ORANGE": 53,
+        "RED": 34
+      },
+      "FL": {
+        "GREEN": 52,
+        "ORANGE": 51,
+        "RED": 13
+      },
+      "TC": {
+        "GREEN": 7,
+        "ORANGE": 36,
+        "RED": 70
+      },
+      "VO": {
+        "GREEN": 1,
+        "ORANGE": 16,
+        "RED": 3
+      },
+      "WF": {
+        "GREEN": 872,
+        "ORANGE": 39,
+        "RED": 6
+      }
+    },
+    "numeric_summary": {
+      "alertscore": {
+        "count": 1815,
+        "mean": 1.2523,
+        "std": 0.5734,
+        "min": 1.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 3.0,
+        "skewness": 2.1642
+      },
+      "episodealertscore": {
+        "count": 1815,
+        "mean": 0.5549,
+        "std": 0.6427,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 0.5,
+        "q75": 0.5,
+        "max": 5.6639,
+        "skewness": 2.5546
+      },
+      "duration_hours": {
+        "count": 1815,
+        "mean": 239.9965,
+        "std": 1435.1544,
+        "min": 0.0,
+        "q25": 0.0,
+        "median": 96.0,
+        "q75": 192.0,
+        "max": 37200.0,
+        "skewness": 20.4683
+      },
+      "affected_countries_count": {
+        "count": 1815,
+        "mean": 1.1074,
+        "std": 1.0816,
+        "min": 0.0,
+        "q25": 1.0,
+        "median": 1.0,
+        "q75": 1.0,
+        "max": 30.0,
+        "skewness": 13.3736
+      }
+    },
+    "hazard_severity_summary": {
+      "DR": {
+        "count": 18,
+        "unit": "km2",
+        "severity_mean": 527627.0,
+        "severity_median": 161227.5,
+        "severity_max": 1704569.0,
+        "alertscore_mean": 1.611,
+        "spearman_severity_vs_alertscore": 0.4286
+      },
+      "EQ": {
+        "count": 631,
+        "unit": "M",
+        "severity_mean": 5.106,
+        "severity_median": 4.9,
+        "severity_max": 8.8,
+        "alertscore_mean": 1.192,
+        "spearman_severity_vs_alertscore": 0.5507
+      },
+      "FL": {
+        "count": 116,
+        "unit": "unlabeled",
+        "severity_mean": 0.0,
+        "severity_median": 0.0,
+        "severity_max": 0.0,
+        "alertscore_mean": 1.664,
+        "spearman_severity_vs_alertscore": null
+      },
+      "TC": {
+        "count": 113,
+        "unit": "km/h",
+        "severity_mean": 195.833,
+        "severity_median": 212.962,
+        "severity_max": 314.813,
+        "alertscore_mean": 2.558,
+        "spearman_severity_vs_alertscore": 0.5752
+      },
+      "VO": {
+        "count": 20,
+        "unit": "unlabeled",
+        "severity_mean": 0.0,
+        "severity_median": 0.0,
+        "severity_max": 0.0,
+        "alertscore_mean": 2.1,
+        "spearman_severity_vs_alertscore": null
+      },
+      "WF": {
+        "count": 917,
+        "unit": "ha",
+        "severity_mean": 11589.926,
+        "severity_median": 7492.0,
+        "severity_max": 950351.0,
+        "alertscore_mean": 1.056,
+        "spearman_severity_vs_alertscore": 0.0515
+      }
+    },
+    "monthly_trend": [
+      {
+        "month": "2018-10",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2020-04",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2020-05",
+        "total": 2,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2020-06",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2020-08",
+        "total": 3,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 3
+        }
+      },
+      {
+        "month": "2020-10",
+        "total": 4,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 4
+        }
+      },
+      {
+        "month": "2020-11",
+        "total": 3,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 3
+        }
+      },
+      {
+        "month": "2020-12",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2021-03",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2021-05",
+        "total": 5,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 5
+        }
+      },
+      {
+        "month": "2021-06",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2021-07",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2021-08",
+        "total": 3,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 3
+        }
+      },
+      {
+        "month": "2021-09",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2021-11",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2021-12",
+        "total": 2,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2022-01",
+        "total": 2,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2022-02",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2022-06",
+        "total": 2,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2022-09",
+        "total": 8,
+        "by_alert": {
+          "GREEN": 1,
+          "ORANGE": 1,
+          "RED": 6
+        }
+      },
+      {
+        "month": "2022-10",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2022-11",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2023-02",
+        "total": 5,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 5
+        }
+      },
+      {
+        "month": "2023-03",
+        "total": 2,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2023-05",
+        "total": 3,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 3
+        }
+      },
+      {
+        "month": "2023-07",
+        "total": 1,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2023-08",
+        "total": 2,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2023-09",
+        "total": 3,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 3
+        }
+      },
+      {
+        "month": "2023-10",
+        "total": 11,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 1,
+          "RED": 10
+        }
+      },
+      {
+        "month": "2023-11",
+        "total": 2,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 0,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2023-12",
+        "total": 3,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 2,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2024-01",
+        "total": 3,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 3,
+          "RED": 0
+        }
+      },
+      {
+        "month": "2024-02",
+        "total": 5,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 4,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2024-03",
+        "total": 7,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 6,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2024-04",
+        "total": 5,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 4,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2024-05",
+        "total": 4,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 4,
+          "RED": 0
+        }
+      },
+      {
+        "month": "2024-06",
+        "total": 5,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 4,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2024-07",
+        "total": 4,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 3,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2024-08",
+        "total": 9,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 7,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2024-09",
+        "total": 11,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 9,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2024-10",
+        "total": 11,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 8,
+          "RED": 3
+        }
+      },
+      {
+        "month": "2024-11",
+        "total": 7,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 4,
+          "RED": 3
+        }
+      },
+      {
+        "month": "2024-12",
+        "total": 3,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 1,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2025-01",
+        "total": 10,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 9,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2025-02",
+        "total": 4,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 3,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2025-03",
+        "total": 6,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 3,
+          "RED": 3
+        }
+      },
+      {
+        "month": "2025-04",
+        "total": 6,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 5,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2025-05",
+        "total": 6,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 5,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2025-06",
+        "total": 8,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 7,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2025-07",
+        "total": 12,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 11,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2025-08",
+        "total": 19,
+        "by_alert": {
+          "GREEN": 1,
+          "ORANGE": 15,
+          "RED": 3
+        }
+      },
+      {
+        "month": "2025-09",
+        "total": 12,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 8,
+          "RED": 4
+        }
+      },
+      {
+        "month": "2025-10",
+        "total": 13,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 11,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2025-11",
+        "total": 11,
+        "by_alert": {
+          "GREEN": 1,
+          "ORANGE": 6,
+          "RED": 4
+        }
+      },
+      {
+        "month": "2025-12",
+        "total": 5,
+        "by_alert": {
+          "GREEN": 1,
+          "ORANGE": 3,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2026-01",
+        "total": 3,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 3,
+          "RED": 0
+        }
+      },
+      {
+        "month": "2026-02",
+        "total": 4,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 3,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2026-03",
+        "total": 4,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 4,
+          "RED": 0
+        }
+      },
+      {
+        "month": "2026-04",
+        "total": 2,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 1,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2026-05",
+        "total": 6,
+        "by_alert": {
+          "GREEN": 1,
+          "ORANGE": 5,
+          "RED": 0
+        }
+      },
+      {
+        "month": "2026-06",
+        "total": 9,
+        "by_alert": {
+          "GREEN": 2,
+          "ORANGE": 5,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2026-07",
+        "total": 22,
+        "by_alert": {
+          "GREEN": 1,
+          "ORANGE": 18,
+          "RED": 3
+        }
+      },
+      {
+        "month": "2026-08",
+        "total": 11,
+        "by_alert": {
+          "GREEN": 0,
+          "ORANGE": 8,
+          "RED": 3
+        }
+      },
+      {
+        "month": "2026-09",
+        "total": 4,
+        "by_alert": {
+          "GREEN": 1,
+          "ORANGE": 2,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2026-10",
+        "total": 14,
+        "by_alert": {
+          "GREEN": 5,
+          "ORANGE": 7,
+          "RED": 2
+        }
+      },
+      {
+        "month": "2026-11",
+        "total": 727,
+        "by_alert": {
+          "GREEN": 726,
+          "ORANGE": 0,
+          "RED": 1
+        }
+      },
+      {
+        "month": "2026-12",
+        "total": 745,
+        "by_alert": {
+          "GREEN": 744,
+          "ORANGE": 1,
+          "RED": 0
+        }
+      }
+    ],
+    "top_affected_countries": [
+      {
+        "country": "Australia",
+        "count": 269
+      },
+      {
+        "country": "South Sudan",
+        "count": 174
+      },
+      {
+        "country": "Indonesia",
+        "count": 93
+      },
+      {
+        "country": "Central African Republic",
+        "count": 59
+      },
+      {
+        "country": "United States",
+        "count": 43
+      },
+      {
+        "country": "Nigeria",
+        "count": 40
+      },
+      {
+        "country": "Russia",
+        "count": 39
+      },
+      {
+        "country": "South Sudan, Central African Republic",
+        "count": 36
+      },
+      {
+        "country": "Brazil",
+        "count": 36
+      },
+      {
+        "country": "Philippines",
+        "count": 34
+      },
+      {
+        "country": "India",
+        "count": 34
+      },
+      {
+        "country": "China",
+        "count": 32
+      }
+    ],
+    "hemisphere_counts": {
+      "northern": 1116,
+      "southern": 699,
+      "eastern": 1433,
+      "western": 382
+    },
+    "coordinate_bounds": {
+      "lat_min": -64.822,
+      "lat_max": 65.224,
+      "lon_min": -179.9988,
+      "lon_max": 179.9356
+    }
+  },
+  "artifacts": {
+    "cleaned_csv": "D:\\AI-Disaster-Rescue\\backend\\data\\processed\\gdacs_disasters_cleaned.csv",
+    "preprocessing_decisions_json": "D:\\AI-Disaster-Rescue\\backend\\data\\processed\\preprocessing_decisions.json",
+    "geospatial_map_html": "D:\\AI-Disaster-Rescue\\backend\\data\\reports\\disaster_geospatial_map.html",
+    "figures": [
+      "D:\\AI-Disaster-Rescue\\backend\\data\\reports\\figures\\label_distribution.png",
+      "D:\\AI-Disaster-Rescue\\backend\\data\\reports\\figures\\missing_values.png",
+      "D:\\AI-Disaster-Rescue\\backend\\data\\reports\\figures\\outlier_distributions.png",
+      "D:\\AI-Disaster-Rescue\\backend\\data\\reports\\figures\\temporal_and_geography.png",
+      "D:\\AI-Disaster-Rescue\\backend\\data\\reports\\figures\\geographical_distribution.png"
+    ]
+  }
+}

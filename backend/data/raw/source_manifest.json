@@ -1,0 +1,197 @@
+{
+  "dataset_name": "GDACS Global Disaster Alert and Coordination System Multi-Hazard Catalog",
+  "source_organization": "UN OCHA & European Commission (GDACS)",
+  "api_endpoint": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH",
+  "event_types_requested": [
+    "EQ",
+    "TC",
+    "FL",
+    "VO",
+    "WF",
+    "DR"
+  ],
+  "query_slices": [
+    {
+      "alertlevel": "red",
+      "fromdate": "2020-01-01",
+      "todate": "2026-12-20"
+    },
+    {
+      "alertlevel": "orange",
+      "fromdate": "2024-01-01",
+      "todate": "2026-12-20"
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20"
+    }
+  ],
+  "retrieved_at_utc": "2026-12-21T15:53:10.175859+00:00",
+  "total_raw_features": 1831,
+  "raw_file": "gdacs_disasters_raw.json",
+  "raw_file_sha256": "c7c9f362a0597156d379f7f98acbbdca6af5ca75ca720bbf115e7b69914b02c2",
+  "notes": "Untouched raw API features preserved verbatim for reproducible disaster intelligence analysis. Contains authentic upstream missing values, duplicate event updates, and multi-hazard outliers.",
+  "query_log": [
+    {
+      "alertlevel": "red",
+      "fromdate": "2020-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 1,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=red&fromdate=2020-01-01&todate=2026-12-20&pagesize=100&pagenumber=1",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "red",
+      "fromdate": "2020-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 2,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=red&fromdate=2020-01-01&todate=2026-12-20&pagesize=100&pagenumber=2",
+      "records_returned": 27
+    },
+    {
+      "alertlevel": "orange",
+      "fromdate": "2024-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 1,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=orange&fromdate=2024-01-01&todate=2026-12-20&pagesize=100&pagenumber=1",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "orange",
+      "fromdate": "2024-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 2,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=orange&fromdate=2024-01-01&todate=2026-12-20&pagesize=100&pagenumber=2",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "orange",
+      "fromdate": "2024-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 3,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=orange&fromdate=2024-01-01&todate=2026-12-20&pagesize=100&pagenumber=3",
+      "records_returned": 4
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 1,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=1",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 2,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=2",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 3,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=3",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 4,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=4",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 5,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=5",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 6,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=6",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 7,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=7",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 8,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=8",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 9,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=9",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 10,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=10",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 11,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=11",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 12,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=12",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 13,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=13",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 14,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=14",
+      "records_returned": 100
+    },
+    {
+      "alertlevel": "green",
+      "fromdate": "2026-01-01",
+      "todate": "2026-12-20",
+      "pagenumber": 15,
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;VO;WF;DR&alertlevel=green&fromdate=2026-01-01&todate=2026-12-20&pagesize=100&pagenumber=15",
+      "records_returned": 100
+    }
+  ]
+}

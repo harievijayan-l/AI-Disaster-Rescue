@@ -1,0 +1,448 @@
+{
+  "created_at_utc": "2026-12-21T16:10:25.201634+00:00",
+  "environment": {
+    "python_version": "3.13.14",
+    "sklearn_version": "1.6.1",
+    "pandas_version": "3.1.2",
+    "numpy_version": "2.5.5",
+    "random_state": 42
+  },
+  "dataset_source": {
+    "dataset_name": "GDACS Global Disaster Alert and Coordination System Multi-Hazard Catalog",
+    "source_organization": "UN OCHA & European Commission (GDACS)",
+    "raw_dataset_path": "D:\\AI-Disaster-Rescue\\backend\\data\\raw\\gdacs_disasters_raw.json",
+    "raw_sha256": "c7c9f362a0597156d379f7f98acbbdca6af5ca75ca720bbf115e7b69914b02c2",
+    "cleaned_dataset_path": "D:\\AI-Disaster-Rescue\\backend\\data\\processed\\gdacs_disasters_cleaned.csv",
+    "cleaned_row_count": 1815
+  },
+  "target_column": "alertlevel",
+  "class_order": [
+    "GREEN",
+    "ORANGE",
+    "RED"
+  ],
+  "model_features": [
+    "eventtype",
+    "source",
+    "iso3_clean",
+    "latitude",
+    "longitude",
+    "abs_latitude",
+    "affected_countries_count",
+    "eq_magnitude",
+    "eq_depth_km",
+    "tc_wind_kmh",
+    "wf_area_ha_log1p",
+    "dr_area_km2_log1p"
+  ],
+  "excluded_leakage_audit": [
+    {
+      "column": "alertscore",
+      "category": "Direct target leakage",
+      "reason": "1:1 deterministic encoding of alertlevel (GREEN=1, ORANGE=2, RED=3)."
+    },
+    {
+      "column": "episodealertlevel, episodealertscore",
+      "category": "Direct target leakage",
+      "reason": "Derived directly from the same upstream GDACS alert scoring system."
+    },
+    {
+      "column": "severity_text",
+      "category": "Text label leakage",
+      "reason": "Contains literal target words (e.g. 'Green impact for forestfire'); only numeric EQ depth_km is extracted."
+    },
+    {
+      "column": "glide, has_glide_code",
+      "category": "Post-hoc leakage",
+      "reason": "GLIDE identifiers are assigned after severe escalation (0.3% GREEN vs 75.5% ORANGE / 81.1% RED)."
+    },
+    {
+      "column": "eventname, has_named_event",
+      "category": "Post-hoc leakage",
+      "reason": "Official disaster names are assigned disproportionately to major storms/events after impact escalation."
+    },
+    {
+      "column": "event_year, event_month, fromdate, todate, datemodified",
+      "category": "Sampling-window leakage",
+      "reason": "Stratified API fetch windows put 99.7% of GREEN records in 2026 vs RED/ORANGE spanning 2018-2026."
+    },
+    {
+      "column": "duration_hours",
+      "category": "Post-hoc leakage",
+      "reason": "Total event duration is unknown at initial emergency triage time."
+    },
+    {
+      "column": "is_severity_outlier_iqr, is_severity_outlier_mad",
+      "category": "Split leakage",
+      "reason": "Computed globally across all rows prior to train/validation/test splitting."
+    },
+    {
+      "column": "eventid, episodeid, iscurrent, report_url, name, description",
+      "category": "Identifier / free-text leakage",
+      "reason": "Administrative identifiers, lifecycle flags, and free text excluded from tabular baseline."
+    },
+    {
+      "column": "severity_value (raw mixed unit)",
+      "category": "Unit heterogeneity",
+      "reason": "Split into unit-consistent hazard-specific columns (eq_magnitude, tc_wind_kmh, wf_area_ha_log1p, dr_area_km2_log1p)."
+    }
+  ],
+  "splits": {
+    "train": {
+      "rows": 1089,
+      "percentage": 60.0,
+      "class_counts": {
+        "GREEN": 890,
+        "ORANGE": 122,
+        "RED": 77
+      }
+    },
+    "validation": {
+      "rows": 363,
+      "percentage": 20.0,
+      "class_counts": {
+        "GREEN": 297,
+        "ORANGE": 41,
+        "RED": 25
+      }
+    },
+    "test": {
+      "rows": 363,
+      "percentage": 20.0,
+      "class_counts": {
+        "GREEN": 297,
+        "ORANGE": 41,
+        "RED": 25
+      }
+    }
+  },
+  "model_comparison": {
+    "Logistic Regression": {
+      "validation_metrics": {
+        "accuracy": 0.9118,
+        "balanced_accuracy": 0.8522,
+        "macro_precision": 0.778,
+        "macro_recall": 0.8522,
+        "macro_f1": 0.8107,
+        "weighted_precision": 0.9245,
+        "weighted_recall": 0.9118,
+        "weighted_f1": 0.9165,
+        "macro_roc_auc_ovr": 0.9691,
+        "per_class": {
+          "GREEN": {
+            "precision": 0.9823,
+            "recall": 0.936,
+            "f1_score": 0.9586,
+            "support": 297
+          },
+          "ORANGE": {
+            "precision": 0.6275,
+            "recall": 0.7805,
+            "f1_score": 0.6957,
+            "support": 41
+          },
+          "RED": {
+            "precision": 0.7241,
+            "recall": 0.84,
+            "f1_score": 0.7778,
+            "support": 25
+          }
+        },
+        "confusion_matrix": [
+          [
+            278,
+            15,
+            4
+          ],
+          [
+            5,
+            32,
+            4
+          ],
+          [
+            0,
+            4,
+            21
+          ]
+        ]
+      },
+      "cv_metrics": {
+        "n_splits": 5,
+        "accuracy_mean": 0.8843,
+        "accuracy_std": 0.0217,
+        "precision_macro_mean": 0.7066,
+        "recall_macro_mean": 0.7713,
+        "f1_macro_mean": 0.7328,
+        "f1_macro_std": 0.0385,
+        "f1_weighted_mean": 0.8919,
+        "f1_weighted_std": 0.0177,
+        "fold_f1_macro": [
+          0.7575,
+          0.7395,
+          0.6713,
+          0.725,
+          0.7708
+        ]
+      }
+    },
+    "Decision Tree": {
+      "validation_metrics": {
+        "accuracy": 0.8457,
+        "balanced_accuracy": 0.7868,
+        "macro_precision": 0.6433,
+        "macro_recall": 0.7868,
+        "macro_f1": 0.6917,
+        "weighted_precision": 0.901,
+        "weighted_recall": 0.8457,
+        "weighted_f1": 0.8642,
+        "macro_roc_auc_ovr": 0.9215,
+        "per_class": {
+          "GREEN": {
+            "precision": 0.9961,
+            "recall": 0.8687,
+            "f1_score": 0.9281,
+            "support": 297
+          },
+          "ORANGE": {
+            "precision": 0.4918,
+            "recall": 0.7317,
+            "f1_score": 0.5882,
+            "support": 41
+          },
+          "RED": {
+            "precision": 0.4419,
+            "recall": 0.76,
+            "f1_score": 0.5588,
+            "support": 25
+          }
+        },
+        "confusion_matrix": [
+          [
+            258,
+            25,
+            14
+          ],
+          [
+            1,
+            30,
+            10
+          ],
+          [
+            0,
+            6,
+            19
+          ]
+        ]
+      },
+      "cv_metrics": {
+        "n_splits": 5,
+        "accuracy_mean": 0.8554,
+        "accuracy_std": 0.015,
+        "precision_macro_mean": 0.6598,
+        "recall_macro_mean": 0.7626,
+        "f1_macro_mean": 0.6937,
+        "f1_macro_std": 0.0291,
+        "f1_weighted_mean": 0.8695,
+        "f1_weighted_std": 0.0118,
+        "fold_f1_macro": [
+          0.6646,
+          0.7276,
+          0.6617,
+          0.7055,
+          0.7089
+        ]
+      }
+    },
+    "Random Forest": {
+      "validation_metrics": {
+        "accuracy": 0.9146,
+        "balanced_accuracy": 0.8341,
+        "macro_precision": 0.7694,
+        "macro_recall": 0.8341,
+        "macro_f1": 0.7984,
+        "weighted_precision": 0.9257,
+        "weighted_recall": 0.9146,
+        "weighted_f1": 0.9189,
+        "macro_roc_auc_ovr": 0.9804,
+        "per_class": {
+          "GREEN": {
+            "precision": 0.986,
+            "recall": 0.9461,
+            "f1_score": 0.9656,
+            "support": 297
+          },
+          "ORANGE": {
+            "precision": 0.6327,
+            "recall": 0.7561,
+            "f1_score": 0.6889,
+            "support": 41
+          },
+          "RED": {
+            "precision": 0.6897,
+            "recall": 0.8,
+            "f1_score": 0.7407,
+            "support": 25
+          }
+        },
+        "confusion_matrix": [
+          [
+            281,
+            13,
+            3
+          ],
+          [
+            4,
+            31,
+            6
+          ],
+          [
+            0,
+            5,
+            20
+          ]
+        ]
+      },
+      "cv_metrics": {
+        "n_splits": 5,
+        "accuracy_mean": 0.9022,
+        "accuracy_std": 0.0178,
+        "precision_macro_mean": 0.7344,
+        "recall_macro_mean": 0.7634,
+        "f1_macro_mean": 0.7441,
+        "f1_macro_std": 0.0411,
+        "f1_weighted_mean": 0.9057,
+        "f1_weighted_std": 0.0175,
+        "fold_f1_macro": [
+          0.7567,
+          0.7968,
+          0.6923,
+          0.7146,
+          0.7603
+        ]
+      }
+    }
+  },
+  "selected_model_name": "Logistic Regression",
+  "held_out_test_metrics": {
+    "accuracy": 0.8678,
+    "balanced_accuracy": 0.7906,
+    "macro_precision": 0.7134,
+    "macro_recall": 0.7906,
+    "macro_f1": 0.7394,
+    "weighted_precision": 0.906,
+    "weighted_recall": 0.8678,
+    "weighted_f1": 0.8811,
+    "macro_roc_auc_ovr": 0.9454,
+    "per_class": {
+      "GREEN": {
+        "precision": 0.9852,
+        "recall": 0.8956,
+        "f1_score": 0.9383,
+        "support": 297
+      },
+      "ORANGE": {
+        "precision": 0.4627,
+        "recall": 0.7561,
+        "f1_score": 0.5741,
+        "support": 41
+      },
+      "RED": {
+        "precision": 0.6923,
+        "recall": 0.72,
+        "f1_score": 0.7059,
+        "support": 25
+      }
+    },
+    "confusion_matrix": [
+      [
+        266,
+        29,
+        2
+      ],
+      [
+        4,
+        31,
+        6
+      ],
+      [
+        0,
+        7,
+        18
+      ]
+    ]
+  },
+  "top_features": [
+    {
+      "feature": "cat_iso__iso3_clean_CHL",
+      "importance": 1.36599
+    },
+    {
+      "feature": "num__eq_depth_km",
+      "importance": 1.26033
+    },
+    {
+      "feature": "cat_iso__iso3_clean_UNK",
+      "importance": 1.21402
+    },
+    {
+      "feature": "cat_iso__iso3_clean_USA",
+      "importance": 1.20862
+    },
+    {
+      "feature": "cat_low__eventtype_EQ",
+      "importance": 1.10587
+    },
+    {
+      "feature": "cat_low__eventtype_TC",
+      "importance": 1.07247
+    },
+    {
+      "feature": "cat_iso__iso3_clean_PHL",
+      "importance": 0.99547
+    },
+    {
+      "feature": "cat_iso__iso3_clean_IND",
+      "importance": 0.96319
+    },
+    {
+      "feature": "num__eq_magnitude",
+      "importance": 0.92364
+    },
+    {
+      "feature": "cat_iso__iso3_clean_MEX",
+      "importance": 0.91452
+    },
+    {
+      "feature": "cat_iso__iso3_clean_infrequent_sklearn",
+      "importance": 0.90204
+    },
+    {
+      "feature": "cat_iso__iso3_clean_ETH",
+      "importance": 0.88029
+    },
+    {
+      "feature": "cat_iso__iso3_clean_JPN",
+      "importance": 0.8673
+    },
+    {
+      "feature": "cat_iso__iso3_clean_RUS",
+      "importance": 0.85661
+    },
+    {
+      "feature": "cat_iso__iso3_clean_CHN",
+      "importance": 0.79619
+    }
+  ],
+  "validation_status": "OFFLINE_EVALUATED_PENDING_INDEPENDENT_FIELD_TESTING",
+  "artifacts": {
+    "preprocessor_joblib": "D:\\AI-Disaster-Rescue\\backend\\data\\models\\preprocessor.joblib",
+    "selected_model_joblib": "D:\\AI-Disaster-Rescue\\backend\\data\\models\\selected_model.joblib",
+    "full_pipeline_joblib": "D:\\AI-Disaster-Rescue\\backend\\data\\models\\full_pipeline.joblib",
+    "metadata_json": "D:\\AI-Disaster-Rescue\\backend\\data\\models\\model_metadata.json",
+    "figures": [
+      "D:\\AI-Disaster-Rescue\\backend\\data\\reports\\ml\\figures\\model_comparison.png",
+      "D:\\AI-Disaster-Rescue\\backend\\data\\reports\\ml\\figures\\confusion_matrices.png",
+      "D:\\AI-Disaster-Rescue\\backend\\data\\reports\\ml\\figures\\feature_importance.png"
+    ]
+  }
+}

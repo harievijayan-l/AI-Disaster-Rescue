@@ -1,0 +1,90 @@
+[
+  {
+    "decision_id": "DEC-01",
+    "rule_name": "Remove zero-information and internal parser columns",
+    "columns_affected": [
+      "raw_index",
+      "sourceid",
+      "hazard_class"
+    ],
+    "action": "Dropped columns: raw_index, sourceid, hazard_class",
+    "rationale": "'sourceid' is 100% empty across the upstream API feed, 'hazard_class' holds a single constant GeoJSON wrapper class, and 'raw_index' is only a pre-clean row cursor.",
+    "before_metric": "32 columns",
+    "after_metric": "29 columns"
+  },
+  {
+    "decision_id": "DEC-02",
+    "rule_name": "Standardize string whitespace, sentinel nulls, and canonical casing",
+    "columns_affected": [
+      "eventtype",
+      "alertlevel",
+      "episodealertlevel",
+      "iso3",
+      "country"
+    ],
+    "action": "Trimmed padding, normalized blank/sentinel strings to NaN, uppercased codes/labels, mapped hazard_label.",
+    "rationale": "Ensures uniform grouping across API slices without losing missing-value provenance.",
+    "before_metric": "122 whitespace-padded cells",
+    "after_metric": "0 whitespace-padded cells; standardized categorical labels"
+  },
+  {
+    "decision_id": "DEC-03",
+    "rule_name": "Parse UTC ISO-8601 timestamps and compute non-negative duration_hours",
+    "columns_affected": [
+      "fromdate",
+      "todate",
+      "datemodified",
+      "duration_hours"
+    ],
+    "action": "Converted timestamps to UTC, clamped negative duration anomalies to 0, extracted event_year/event_month.",
+    "rationale": "Enables reproducible time-series EDA without synthetic date imputation.",
+    "before_metric": "Raw string timestamps (0 inverted durations)",
+    "after_metric": "Timezone-aware UTC timestamps + derived duration_hours"
+  },
+  {
+    "decision_id": "DEC-04",
+    "rule_name": "Validate WGS84 coordinates and numeric types",
+    "columns_affected": [
+      "latitude",
+      "longitude",
+      "alertscore",
+      "episodealertscore",
+      "severity_value"
+    ],
+    "action": "Coerced numeric metrics cleanly; dropped 0 records outside WGS84 bounds.",
+    "rationale": "Coordinates cannot be safely guessed; invalid points must never appear on emergency maps.",
+    "before_metric": "1831 rows before coordinate validation",
+    "after_metric": "1831 coordinate-valid rows"
+  },
+  {
+    "decision_id": "DEC-05",
+    "rule_name": "Deduplicate multi-page/escalated (eventtype, eventid) duplicates",
+    "columns_affected": [
+      "eventtype",
+      "eventid",
+      "episodeid",
+      "alertlevel",
+      "datemodified"
+    ],
+    "action": "Retained the latest highest-severity observation per (eventtype, eventid) sorted by datemodified desc, alert_rank desc, episodeid desc.",
+    "rationale": "Avoids counting escalated/repeated upstream event alerts twice in label distributions and downstream ML evaluation splits.",
+    "before_metric": "1831 rows",
+    "after_metric": "1815 unique disasters (16 duplicates removed)"
+  },
+  {
+    "decision_id": "DEC-06",
+    "rule_name": "Retain extreme hazard outliers with diagnostic flags; tag missing geography without fabrication",
+    "columns_affected": [
+      "country_clean",
+      "iso3_clean",
+      "has_glide_code",
+      "has_named_event",
+      "is_severity_outlier_iqr",
+      "is_severity_outlier_mad"
+    ],
+    "action": "Added UNK/UNSPECIFIED labels for offshore/unmapped ISO3 rows, boolean completeness flags for sparse columns (glide/eventname), and non-destructive IQR/MAD outlier indicator flags.",
+    "rationale": "Catastrophic Red events (major quakes, Category 5 cyclones, mega-fires) appear as statistical extremes; preserving them is essential for accurate rescue intelligence rather than winsorizing reality.",
+    "before_metric": "171 unmapped ISO3 rows; extreme severity values unflagged",
+    "after_metric": "Flagged 131 IQR / 153 MAD hazard outliers; 0 real events dropped"
+  }
+]
