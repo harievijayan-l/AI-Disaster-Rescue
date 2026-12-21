@@ -28,7 +28,7 @@ services:
         condition: service_healthy
     environment:
       APP_NAME: ${APP_NAME:-AI-Based Disaster Intelligence and Rescue Coordination System}
-      APP_ENV: ${APP_ENV:-development}
+      APP_ENV: ${APP_ENV:-production}
       APP_VERSION: ${APP_VERSION:-0.1.0}
       API_V1_PREFIX: ${API_V1_PREFIX:-/api/v1}
       BACKEND_CORS_ORIGINS: ${BACKEND_CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
@@ -42,8 +42,15 @@ services:
       JWT_ISSUER: ${JWT_ISSUER:-disaster-rescue-api}
       JWT_AUDIENCE: ${JWT_AUDIENCE:-disaster-rescue-clients}
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      RATE_LIMIT_AUTH_PER_MINUTE: ${RATE_LIMIT_AUTH_PER_MINUTE:-30}
     ports:
       - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
 
   frontend:
     build:
@@ -52,7 +59,8 @@ services:
     container_name: disaster_rescue_frontend
     restart: unless-stopped
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     environment:
       VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
     ports:

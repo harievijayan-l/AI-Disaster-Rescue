@@ -6,6 +6,8 @@ import { CitizenDashboardPage } from "../pages/CitizenDashboardPage";
 import { GisDisasterMapPage } from "../pages/GisDisasterMapPage";
 import { LoginPage } from "../pages/LoginPage";
 import { OfficerDashboardPage } from "../pages/OfficerDashboardPage";
+import { OfflineCommSimPage } from "../pages/OfflineCommSimPage";
+import { RealAnalyticsDashboardPage } from "../pages/RealAnalyticsDashboardPage";
 import { RegisterPage } from "../pages/RegisterPage";
 import { RescueAssignmentPage } from "../pages/RescueAssignmentPage";
 import { RescueDashboardPage } from "../pages/RescueDashboardPage";
@@ -123,6 +125,22 @@ export function AppRoutes() {
         element={
           <ProtectedRoute allowedRoles={["ADMIN", "OFFICER", "RESCUE_MEMBER"]}>
             <AssignmentHistoryPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/analytics"
+        element={
+          <ProtectedRoute allowedRoles={["ADMIN", "OFFICER"]}>
+            <RealAnalyticsDashboardPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/offline-sim"
+        element={
+          <ProtectedRoute allowedRoles={["ADMIN", "OFFICER", "RESCUE_MEMBER", "CITIZEN"]}>
+            <OfflineCommSimPage />
           </ProtectedRoute>
         }
       />

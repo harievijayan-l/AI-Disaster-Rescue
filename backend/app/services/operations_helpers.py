@@ -1,3 +1,4 @@
+from datetime import timedelta
 import secrets
 import uuid
 
@@ -17,6 +18,7 @@ from app.models import (
     utc_now,
 )
 from app.schemas.location import LocationCreate
+from app.services.realtime_hub import notification_hub, serialize_notification_event
 
 
 def generate_entity_code(prefix: str) -> str:
@@ -95,8 +97,34 @@ def create_notification(
     disaster_event_id: uuid.UUID | None = None,
     sos_request_id: uuid.UUID | None = None,
     rescue_assignment_id: uuid.UUID | None = None,
+    dedupe_window_seconds: int = 60,
 ) -> Notification:
-    """Create a user-targeted unread notification record."""
+    """Create a user-targeted unread notification record with short-window deduplication."""
+    if dedupe_window_seconds > 0:
+        cutoff = utc_now() - timedelta(seconds=dedupe_window_seconds)
+        existing_stmt = (
+            select(Notification)
+            .where(
+                Notification.user_id == user_id,
+                Notification.notification_type == notification_type,
+                Notification.title == title.strip(),
+                Notification.message == message.strip(),
+                Notification.created_at >= cutoff,
+            )
+            .order_by(Notification.created_at.desc())
+        )
+        if disaster_event_id is not None:
+            existing_stmt = existing_stmt.where(Notification.disaster_event_id == disaster_event_id)
+        if sos_request_id is not None:
+            existing_stmt = existing_stmt.where(Notification.sos_request_id == sos_request_id)
+        if rescue_assignment_id is not None:
+            existing_stmt = existing_stmt.where(
+                Notification.rescue_assignment_id == rescue_assignment_id
+            )
+        duplicate = db.scalars(existing_stmt).first()
+        if duplicate is not None:
+            return duplicate
+
     notif = Notification(
         user_id=user_id,
         disaster_event_id=disaster_event_id,
@@ -110,7 +138,23 @@ def create_notification(
         read_at=None,
     )
     db.add(notif)
+    pending = db.info.setdefault("_pending_ws_notifications", [])
+    pending.append(notif)
     return notif
+
+
+def publish_pending_notifications(db: Session) -> int:
+    """Broadcast committed notifications strictly to each intended user_id via WebSocket."""
+    pending: list[Notification] = db.info.pop("_pending_ws_notifications", [])
+    sent = 0
+    for notif in pending:
+        try:
+            payload = serialize_notification_event(notif)
+            notification_hub.publish_sync(notif.user_id, payload)
+            sent += 1
+        except Exception:
+            continue
+    return sent
 
 
 def notify_active_officers(

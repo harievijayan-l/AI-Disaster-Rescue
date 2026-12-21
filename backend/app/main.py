@@ -8,6 +8,7 @@ from app.api import priority as priority_endpoints
 from app.api.v1.router import api_router
 from app.core.config import Settings, get_settings
 from app.core.middleware import JWTAuthMiddleware
+from app.core.security_headers import SecurityHeadersAndRateLimitMiddleware
 from app.database.connection import engine
 from app.schemas.health import RootResponse
 
@@ -34,6 +35,7 @@ def create_app() -> FastAPI:
     )
 
     application.add_middleware(JWTAuthMiddleware)
+    application.add_middleware(SecurityHeadersAndRateLimitMiddleware)
 
     if settings.backend_cors_origins:
         application.add_middleware(

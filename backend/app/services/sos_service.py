@@ -23,6 +23,7 @@ from app.services.operations_helpers import (
     create_notification,
     generate_entity_code,
     notify_active_officers,
+    publish_pending_notifications,
     record_status_history,
     resolve_or_create_location,
 )
@@ -145,6 +146,7 @@ def create_sos_request(
         sos_request_id=sos.id,
     )
     db.commit()
+    publish_pending_notifications(db)
     return get_sos_request(db, sos_id=sos.id, current_user=current_user)
 
 

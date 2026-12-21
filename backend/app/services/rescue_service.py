@@ -38,6 +38,7 @@ from app.schemas.rescue_team import (
 from app.services.operations_helpers import (
     create_notification,
     generate_entity_code,
+    publish_pending_notifications,
     record_status_history,
 )
 
@@ -561,6 +562,7 @@ def create_rescue_assignment(
     )
 
     db.commit()
+    publish_pending_notifications(db)
     return get_rescue_assignment(db, assignment_id=assignment.id, current_user=dispatcher)
 
 
@@ -830,7 +832,31 @@ def _apply_mission_status_update(
                 rescue_assignment_id=assignment.id,
             )
 
+    if new_status in (AssignmentStatus.ON_SITE, AssignmentStatus.IN_PROGRESS) and sos is not None:
+        create_notification(
+            db,
+            user_id=sos.requester_id,
+            notification_type=NotificationType.ASSIGNMENT_UPDATE,
+            title=f"Rescue Operation {new_status.value}: {sos.request_code}",
+            message=f"Mission {assignment.assignment_code} is now {new_status.value}.",
+            disaster_event_id=assignment.disaster_event_id,
+            sos_request_id=sos.id,
+            rescue_assignment_id=assignment.id,
+        )
+        if assignment.assigned_by_id and assignment.assigned_by_id != current_user.id:
+            create_notification(
+                db,
+                user_id=assignment.assigned_by_id,
+                notification_type=NotificationType.ASSIGNMENT_UPDATE,
+                title=f"Mission {new_status.value}: {assignment.assignment_code}",
+                message=cleaned_notes or f"Mission progressed to {new_status.value}.",
+                disaster_event_id=assignment.disaster_event_id,
+                sos_request_id=sos.id,
+                rescue_assignment_id=assignment.id,
+            )
+
     db.commit()
+    publish_pending_notifications(db)
     return get_rescue_assignment(db, assignment_id=assignment.id, current_user=current_user)
 
 

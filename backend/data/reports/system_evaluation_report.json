@@ -1,0 +1,212 @@
+{
+  "generated_at_utc": "2026-12-21T16:44:37.448524+00:00",
+  "environment_note": "In-process FastAPI TestClient over isolated SQLite database (not a production PostgreSQL load test).",
+  "ml_evaluation_reference": {
+    "selected_model": "Logistic Regression",
+    "held_out_test_metrics": {
+      "accuracy": 0.8678,
+      "balanced_accuracy": 0.7906,
+      "macro_precision": 0.7134,
+      "macro_recall": 0.7906,
+      "macro_f1": 0.7394,
+      "weighted_precision": 0.906,
+      "weighted_recall": 0.8678,
+      "weighted_f1": 0.8811,
+      "macro_roc_auc_ovr": 0.9454,
+      "per_class": {
+        "GREEN": {
+          "precision": 0.9852,
+          "recall": 0.8956,
+          "f1_score": 0.9383,
+          "support": 297
+        },
+        "ORANGE": {
+          "precision": 0.4627,
+          "recall": 0.7561,
+          "f1_score": 0.5741,
+          "support": 41
+        },
+        "RED": {
+          "precision": 0.6923,
+          "recall": 0.72,
+          "f1_score": 0.7059,
+          "support": 25
+        }
+      },
+      "confusion_matrix": [
+        [
+          266,
+          29,
+          2
+        ],
+        [
+          4,
+          31,
+          6
+        ],
+        [
+          0,
+          7,
+          18
+        ]
+      ]
+    },
+    "validation_status": "OFFLINE_EVALUATED_PENDING_INDEPENDENT_FIELD_TESTING"
+  },
+  "priority_vs_fifo": {
+    "scenario_count": 8,
+    "fifo_metrics": {
+      "strategy": "FIFO (Arrival Order)",
+      "avg_critical_rank": 7.5,
+      "avg_high_rank": 5.0,
+      "critical_in_top_2": 0,
+      "critical_in_top_3": 0,
+      "medical_in_top_3": 0,
+      "people_served_in_top_3": 4
+    },
+    "proposed_metrics": {
+      "strategy": "AI-Assisted Explainable Prioritization",
+      "avg_critical_rank": 1.5,
+      "avg_high_rank": 4.0,
+      "critical_in_top_2": 2,
+      "critical_in_top_3": 2,
+      "medical_in_top_3": 3,
+      "people_served_in_top_3": 9
+    },
+    "scenarios": [
+      {
+        "scenario_id": "SCN-06",
+        "label": "Newest cyclone cardiac emergency (trapped + oxygen)",
+        "true_urgency_tier": "CRITICAL",
+        "priority_category": "CRITICAL",
+        "priority_score": 87,
+        "people_count": 3,
+        "medical_assistance_needed": true,
+        "waiting_time_minutes": 5.0,
+        "fifo_rank": 8,
+        "proposed_rank": 1,
+        "rank_delta": 7
+      },
+      {
+        "scenario_id": "SCN-05",
+        "label": "Late-arriving collapsed roof (trapped + injured)",
+        "true_urgency_tier": "CRITICAL",
+        "priority_category": "CRITICAL",
+        "priority_score": 86,
+        "people_count": 4,
+        "medical_assistance_needed": true,
+        "waiting_time_minutes": 12.0,
+        "fifo_rank": 7,
+        "proposed_rank": 2,
+        "rank_delta": 5
+      },
+      {
+        "scenario_id": "SCN-08",
+        "label": "Missing GPS caller needing insulin",
+        "true_urgency_tier": "HIGH",
+        "priority_category": "HIGH",
+        "priority_score": 62,
+        "people_count": 2,
+        "medical_assistance_needed": true,
+        "waiting_time_minutes": 35.0,
+        "fifo_rank": 5,
+        "proposed_rank": 3,
+        "rank_delta": 2
+      },
+      {
+        "scenario_id": "SCN-07",
+        "label": "Wildfire smoke inhalation (10 residents)",
+        "true_urgency_tier": "HIGH",
+        "priority_category": "HIGH",
+        "priority_score": 61,
+        "people_count": 10,
+        "medical_assistance_needed": true,
+        "waiting_time_minutes": 20.0,
+        "fifo_rank": 6,
+        "proposed_rank": 4,
+        "rank_delta": 2
+      },
+      {
+        "scenario_id": "SCN-04",
+        "label": "Moderate flood evacuation (6 people)",
+        "true_urgency_tier": "HIGH",
+        "priority_category": "HIGH",
+        "priority_score": 56,
+        "people_count": 6,
+        "medical_assistance_needed": false,
+        "waiting_time_minutes": 45.0,
+        "fifo_rank": 4,
+        "proposed_rank": 5,
+        "rank_delta": -1
+      },
+      {
+        "scenario_id": "SCN-03",
+        "label": "Power outage oxygen backup needed (2 elderly)",
+        "true_urgency_tier": "MEDIUM",
+        "priority_category": "MEDIUM",
+        "priority_score": 47,
+        "people_count": 2,
+        "medical_assistance_needed": false,
+        "waiting_time_minutes": 65.0,
+        "fifo_rank": 3,
+        "proposed_rank": 6,
+        "rank_delta": -3
+      },
+      {
+        "scenario_id": "SCN-02",
+        "label": "Minor road debris report",
+        "true_urgency_tier": "LOW",
+        "priority_category": "MEDIUM",
+        "priority_score": 37,
+        "people_count": 1,
+        "medical_assistance_needed": false,
+        "waiting_time_minutes": 80.0,
+        "fifo_rank": 2,
+        "proposed_rank": 7,
+        "rank_delta": -5
+      },
+      {
+        "scenario_id": "SCN-01",
+        "label": "Early supply inquiry (1 person, non-medical)",
+        "true_urgency_tier": "LOW",
+        "priority_category": "LOW",
+        "priority_score": 17,
+        "people_count": 1,
+        "medical_assistance_needed": false,
+        "waiting_time_minutes": 95.0,
+        "fifo_rank": 1,
+        "proposed_rank": 8,
+        "rank_delta": -7
+      }
+    ],
+    "methodology_note": "Deterministic comparison across 8 identical scenarios (SCN-01 through SCN-08). Positive rank_delta indicates how many positions earlier a critical/high emergency is dispatched relative to arrival-order FIFO."
+  },
+  "rescue_coordination": {
+    "end_to_end_assignment_workflow_ms": 126.22,
+    "top_recommendation_code": "TEAM-EVAL-01",
+    "top_recommendation_suitability_score": 95,
+    "duplicate_assignment_conflict_blocked": true,
+    "post_completion_team_utilization_percent": 0.0
+  },
+  "offline_communication_simulation": {
+    "messages_sent": 5,
+    "messages_delivered": 5,
+    "delivery_success_rate_percent": 100.0,
+    "duplicate_replays_prevented": 1,
+    "mean_sync_latency_ms": 31.68,
+    "hardware_note": "Software-level simulation only; no LoRa/ESP32 hardware measured."
+  },
+  "api_performance": {
+    "total_requests_sampled": 29,
+    "server_5xx_error_count": 0,
+    "error_rate_percent": 0.0,
+    "mean_latency_ms": 31.05,
+    "p50_latency_ms": 14.18,
+    "p95_latency_ms": 65.74
+  },
+  "limitations": [
+    "Measured using FastAPI TestClient and SQLite in a single process; production PostgreSQL concurrency and network RTT are not measured here.",
+    "ML metrics reflect offline evaluation on the GDACS multi-hazard catalog (1,815 cleaned rows) and require independent field validation.",
+    "Offline communication metrics measure software store-and-forward queue sync, not physical LoRa/ESP32 radio propagation."
+  ]
+}

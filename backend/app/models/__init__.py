@@ -9,6 +9,7 @@ from app.models.disaster_event import (
 from app.models.location import Location
 from app.models.mixins import TimestampMixin, UUIDPrimaryKeyMixin, utc_now
 from app.models.notification import Notification, NotificationChannel, NotificationType
+from app.models.offline_message import OfflineMessage, OfflineMessageStatus
 from app.models.priority_assessment import (
     PRIORITY_CATEGORY_RANK,
     PriorityAssessment,
@@ -30,6 +31,8 @@ __all__ = [
     "Notification",
     "NotificationChannel",
     "NotificationType",
+    "OfflineMessage",
+    "OfflineMessageStatus",
     "PRIORITY_CATEGORY_RANK",
     "PUBLIC_REGISTRATION_ROLES",
     "PriorityAssessment",

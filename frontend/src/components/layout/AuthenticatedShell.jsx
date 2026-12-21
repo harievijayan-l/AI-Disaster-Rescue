@@ -2,7 +2,9 @@ import { useState } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
 import {
   Activity,
+  BarChart3,
   ClipboardList,
+  CloudOff,
   History,
   Lock,
   LogOut,
@@ -17,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuth } from "../../auth/AuthContext";
+import { NotificationCenter } from "../notifications/NotificationCenter";
 import { StatusBadge } from "../StatusBadge";
 import { Tactical3DBackground } from "../background/Tactical3DBackground";
 
@@ -27,6 +30,8 @@ const ROLE_NAV_CONFIG = {
     { to: "/teams", label: "Rescue Teams", icon: Users },
     { to: "/assignments", label: "Assignments", icon: ClipboardList },
     { to: "/assignments/history", label: "Mission History", icon: History },
+    { to: "/analytics", label: "Analytics", icon: BarChart3 },
+    { to: "/offline-sim", label: "Offline Queue", icon: CloudOff },
   ],
   OFFICER: [
     { to: "/officer", label: "Officer Command", icon: Activity },
@@ -34,6 +39,8 @@ const ROLE_NAV_CONFIG = {
     { to: "/teams", label: "Rescue Teams", icon: Users },
     { to: "/assignments", label: "Assignments", icon: ClipboardList },
     { to: "/assignments/history", label: "Mission History", icon: History },
+    { to: "/analytics", label: "Analytics", icon: BarChart3 },
+    { to: "/offline-sim", label: "Offline Queue", icon: CloudOff },
   ],
   RESCUE_MEMBER: [
     { to: "/rescue", label: "Rescue Missions", icon: Users },
@@ -41,10 +48,12 @@ const ROLE_NAV_CONFIG = {
     { to: "/teams", label: "My Team", icon: Users },
     { to: "/assignments", label: "Assignments", icon: ClipboardList },
     { to: "/assignments/history", label: "Mission History", icon: History },
+    { to: "/offline-sim", label: "Offline Queue", icon: CloudOff },
   ],
   CITIZEN: [
     { to: "/citizen", label: "Citizen Portal", icon: UserCheck },
     { to: "/map", label: "GIS Disaster Map", icon: Map },
+    { to: "/offline-sim", label: "Offline Queue", icon: CloudOff },
   ],
 };
 
@@ -218,7 +227,8 @@ export function AuthenticatedShell({ title, subtitle, children }) {
             </div>
 
             <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
+              <NotificationCenter />
+              <span className="hidden items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 sm:inline-flex">
                 <Lock className="h-3 w-3" aria-hidden="true" />
                 HttpOnly JWT + CSRF Protected
               </span>

@@ -2,12 +2,14 @@ from fastapi import APIRouter
 
 from app.api import auth, priority
 from app.api.v1.endpoints import (
+    analytics,
     dashboards,
     disasters,
     health,
     locations,
     map as gis_map,
     notifications,
+    offline_sim,
     rescue_assignments,
     rescue_teams,
     sos,
@@ -42,4 +44,14 @@ api_router.include_router(
     gis_map.router,
     prefix="/map",
     tags=["GIS Map"],
+)
+api_router.include_router(
+    analytics.router,
+    prefix="/analytics",
+    tags=["Analytics"],
+)
+api_router.include_router(
+    offline_sim.router,
+    prefix="/offline-sim",
+    tags=["Offline Communication Simulation"],
 )

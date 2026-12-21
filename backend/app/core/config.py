@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     csrf_header_name: str = Field(default="X-CSRF-Token", min_length=1)
     cookie_secure: bool = True
     cookie_samesite: Literal["lax", "strict", "none"] = "lax"
+    rate_limit_auth_per_minute: int = Field(default=60, ge=0, le=10000)
 
     @model_validator(mode="after")
     def validate_cookie_samesite_pair(self) -> "Settings":
